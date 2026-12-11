@@ -1,8 +1,12 @@
-# Robogami projects for mc-rtc-superbuild: clone this repository into mc-rtc-superbuild/extensions/.
+# Robogami projects for mc-rtc-superbuild: clone this repository into mc-rtc-superbuild/extensions/robogami-superbuild.
 #
 # Descriptions go to the superbuild's catkin data workspace (catkin_data_ws/src, as mc_rtc_data), the robot module to
 # robot_modules/ and the controllers to controllers/ in SOURCE_DESTINATION. Everything installs into
 # CMAKE_INSTALL_PREFIX with mc_rtc.
+
+# Python packages of the analysis scripts (mc_robogami's workspace scripts, workspace_robogami_controller's scripts),
+# installed with apt when missing. Regenerating person_description needs more (see its README); not installed here.
+set(ROBOGAMI_PYTHON_APT python3-numpy python3-scipy python3-matplotlib python3-yaml)
 
 if(WITH_ROS_SUPPORT)
   set(ROBOGAMI_DESCRIPTION_ARGS WORKSPACE data_ws)
@@ -29,6 +33,7 @@ AddProject(mc_robogami
   GIT_TAG origin/main
   SUBFOLDER robot_modules
   DEPENDS mc_rtc robogami_description
+  APT_DEPENDENCIES ${ROBOGAMI_PYTHON_APT}
 )
 
 # Controllers
@@ -65,6 +70,7 @@ AddProject(workspace_robogami_controller
   GIT_TAG origin/main
   SUBFOLDER controllers
   DEPENDS mc_robogami person_description
+  APT_DEPENDENCIES ${ROBOGAMI_PYTHON_APT}
 )
 
 # Installs after workspace_robogami_controller: its GUI shows that controller's installed workspace_shapes.json
