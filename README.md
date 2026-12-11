@@ -25,16 +25,28 @@ git clone https://github.com/anastasiabolotnikova/robogami-superbuild mc-rtc-sup
 ./mc-rtc-superbuild/utils/bootstrap-linux.sh        # git, compilers, recent CMake, a Python venv in ~/.mc-rtc-venv
 ```
 
-**Step 4**: Configure and launch the installations of `mc_rtc` and Robogami projects:
+**Step 4**: Configure the build:
 
 ```bash
 cd mc-rtc-superbuild
 source ~/.mc-rtc-venv/bin/activate                  # before every cmake call
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
 cmake --preset relwithdebinfo                       # asks for sudo to install system packages
+```
+
+**Step 5**: Build and install the projects (this step will take some time, just let it run):
+
+```bash
 cmake --build --preset relwithdebinfo               # mc_rtc, then the Robogami projects
+```
+
+**Step 6**: Add the `setup_mc_rtc.sh` to your `~/.bashrc` 
+
+```bash
 echo 'source ~/mc_rtc/workspace/build/superbuild/setup_mc_rtc.sh' >> ~/.bashrc
 ```
+
+**Step 7**: In case of installation errors, please report an Issue. Otherwise, enjoy the installed projects!
 
 ## How to update the installed mc_rtc and Robogami projects
 
