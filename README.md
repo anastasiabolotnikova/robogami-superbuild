@@ -40,9 +40,10 @@ cmake --preset relwithdebinfo                       # asks for sudo to install s
 cmake --build --preset relwithdebinfo               # mc_rtc, then the Robogami projects
 ```
 
-**Step 6**: Add the `setup_mc_rtc.sh` to your `~/.bashrc` 
+**Step 6**: Add the Python venv and `setup_mc_rtc.sh` to your `~/.bashrc`
 
 ```bash
+echo 'source ~/.mc-rtc-venv/bin/activate' >> ~/.bashrc    # activate Python virtual environment in every shell
 echo 'source ~/mc_rtc/workspace/build/superbuild/setup_mc_rtc.sh' >> ~/.bashrc
 ```
 
@@ -73,22 +74,24 @@ cmake --build .                                          # rebuild what changed
 | [workspace_robogami_controller](https://github.com/anastasiabolotnikova/workspace_robogami_controller) | checks mc_robogami's workspaces in mc_rtc | `controllers/` |
 | [handover_robogami_controller](https://github.com/anastasiabolotnikova/handover_robogami_controller) | arm on the shin hands a ball to the person | `controllers/` |
 
-## How to run a conroller
+## How to run a controller
 
-Set the main robot and the controller in `~/.config/mc_rtc/mc_rtc.yaml`, e.g. for the handover:
+**Step 1**: Set the main robot and the controller in `~/.config/mc_rtc/mc_rtc.yaml`:
 
-```yaml
-MainRobot: [env, /home/<user>/mc_rtc/workspace/devel/catkin_data_ws/install/share/person_description, male]
+```bash
+mkdir -p ~/.config/mc_rtc
+[ -e ~/.config/mc_rtc/mc_rtc.yaml ] && echo "mc_rtc.yaml exists: edit it instead" || cat > ~/.config/mc_rtc/mc_rtc.yaml <<EOF
+MainRobot: [env, $(ros2 pkg prefix person_description)/share/person_description, male]
 Enabled: HandoverRobogamiController
+EOF
 ```
 
-then, for starting the controller, in one terminal run:
+**Step 2**: Start the controller in one terminal by running:
 
 ```bash
 mc_rtc_ticker
 ```
-
-and, for displaying the robot's state in RViz, in another terminal run:
+**Step 3**: In another terminal, start RViz for controller state visualization:
 ```bash
 ros2 launch mc_rtc_ticker display.launch
 ``` 
