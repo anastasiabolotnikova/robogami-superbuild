@@ -2,30 +2,30 @@ robogami-superbuild
 ===================
 
 An [mc-rtc-superbuild](https://github.com/mc-rtc/mc-rtc-superbuild) extension that installs and updates
-the Robogami projects together with mc_rtc:
+the Robogami projects together with [mc_rtc](https://jrl-umi3218.github.io/mc_rtc/):
 
 ## How to install
 
-If `mc_rtc` is not yet installed on your system, first run:
+**Step 1**: If `mc_rtc` is already installed on your system, skip this step, otherwise run:
 
 ```bash
 mkdir -p ~/mc_rtc && cd ~/mc_rtc
 git clone https://github.com/mc-rtc/mc-rtc-superbuild
 ```
 
-Once you have `mc-rtc-superbuild`, clone `robogami-superbuild` into `extensions` folder:
+**Step 2**: Once you have `mc-rtc-superbuild`, clone `robogami-superbuild` into `extensions` folder:
 
 ```bash
 git clone https://github.com/anastasiabolotnikova/robogami-superbuild mc-rtc-superbuild/extensions/robogami-superbuild
 ```
 
-Run the bootstrap script to install the dependencies:
+**Step 3**: Run the bootstrap script to install the dependencies:
 
 ```bash
 ./mc-rtc-superbuild/utils/bootstrap-linux.sh        # git, compilers, recent CMake, a Python venv in ~/.mc-rtc-venv
 ```
 
-Configure and launch the installations of `mc_rtc` and Robogami projects:
+**Step 4**: Configure and launch the installations of `mc_rtc` and Robogami projects:
 
 ```bash
 cd mc-rtc-superbuild
