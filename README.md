@@ -2,7 +2,7 @@ robogami-superbuild
 ===================
 
 An [mc-rtc-superbuild](https://github.com/mc-rtc/mc-rtc-superbuild) extension that installs and updates
-the Robogami projects together with [mc_rtc](https://jrl-umi3218.github.io/mc_rtc/):
+the Robogami projects together with [mc_rtc](https://jrl-umi3218.github.io/mc_rtc/)
 
 ## How to install
 
@@ -60,13 +60,14 @@ cmake --build . --target self-update                     # mc-rtc-superbuild and
 cmake --build .                                          # rebuild what changed
 ```
 
-## List of installed project for working with Robogami
+## List of installed projects for working with Robogami
 
 | Project | What | Cloned to (in the superbuild's source folder) |
 | --- | --- | --- |
 | [robogami_description](https://github.com/anastasiabolotnikova/robogami_description) | Robogami module URDFs | `catkin_data_ws/src/` |
 | [person_description](https://github.com/anastasiabolotnikova/person_description) | human models (`male`, `male_torso_arms`, `male_torso`) | `catkin_data_ws/src/` |
-| [mc_robogami](https://github.com/anastasiabolotnikova/mc_robogami) | robot module, arm workspaces, `find_package(mc_robogami)` | `robot_modules/` |
+| [mc_robogami](https://github.com/anastasiabolotnikova/mc_robogami) | robot module, arm workspaces and shapes fitted to them, `find_package(mc_robogami)` | `robot_modules/` |
+| [mc_person](https://github.com/anastasiabolotnikova/mc_person) | robot module for person_description (`person_male`, `person_female_torso`, ...) | `robot_modules/` |
 | [robogami_controller](https://github.com/anastasiabolotnikova/robogami_controller) | one module | `controllers/` |
 | [multi_module_robogami_controller](https://github.com/anastasiabolotnikova/multi_module_robogami_controller) | several modules (as `mm_robogami_controller`) | `controllers/` |
 | [pbvs_robogami_controller](https://github.com/anastasiabolotnikova/pbvs_robogami_controller) | torso-tilt compensation (Vicon) | `controllers/` |
@@ -81,7 +82,7 @@ cmake --build .                                          # rebuild what changed
 ```bash
 mkdir -p ~/.config/mc_rtc
 [ -e ~/.config/mc_rtc/mc_rtc.yaml ] && echo "mc_rtc.yaml exists: edit it instead" || cat > ~/.config/mc_rtc/mc_rtc.yaml <<EOF
-MainRobot: [env, $(ros2 pkg prefix person_description)/share/person_description, male]
+MainRobot: person_male_fixed
 Enabled: HandoverRobogamiController
 EOF
 ```

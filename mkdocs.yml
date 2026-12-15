@@ -1,0 +1,32 @@
+site_name: Robogami model, design and control
+site_url: https://anastasiabolotnikova.github.io/robogami-superbuild/
+repo_url: https://github.com/anastasiabolotnikova/robogami-superbuild
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  logo: img/logo.svg
+  favicon: img/favicon.svg
+  palette:
+    primary: black
+  features:
+    - content.code.copy
+    - navigation.sections
+
+extra_css:
+  - css/bw.css
+
+markdown_extensions:
+  - attr_list
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - How to:
+      - Change module properties: how-to/change-module-properties.md
+      - Control a single module: how-to/control-single-module.md
+      - Assemble an SRL: how-to/assemble-srl.md
+      - Attach an SRL on a user: how-to/attach-srl-on-user.md
+      - Compute a workspace: how-to/compute-workspace.md
+      - Run scenario controllers: how-to/run-scenario-controllers.md

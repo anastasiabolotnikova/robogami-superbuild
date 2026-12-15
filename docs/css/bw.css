@@ -1,0 +1,147 @@
+/* Black and white theme: Material has no black accent, so set it here */
+:root > * {
+  --md-accent-fg-color: #000;
+  --md-accent-fg-color--transparent: rgba(0, 0, 0, 0.07);
+  --md-typeset-a-color: #000;
+}
+.md-typeset a { text-decoration: underline; }
+:root > * {
+  --md-code-hl-number-color: #000;
+  --md-code-hl-special-color: #000;
+  --md-code-hl-function-color: #000;
+  --md-code-hl-constant-color: #000;
+  --md-code-hl-keyword-color: #000;
+  --md-code-hl-string-color: #000;
+  --md-code-hl-name-color: #000;
+  --md-code-hl-operator-color: #000;
+  --md-code-hl-punctuation-color: #000;
+  --md-code-hl-variable-color: #000;
+  --md-code-hl-generic-color: #000;
+  --md-code-hl-comment-color: #777;
+}
+.md-header__button.md-logo img { height: 2rem; }
+/* No site name above the left menu (kept on small screens, where it heads the slide-out menu) */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title { display: none; }
+}
+/* Home, the first entry of the left menu: bigger and bold */
+.md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+/* GitHub link in the header: only the icon */
+.md-header__source { width: auto; margin-left: 0.6rem; }
+.md-source__repository { display: none; }
+.md-source__icon { margin-right: 0.4rem; }
+/* Left menu: white on black, the height of the window */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    background-color: #000;
+    height: calc(100vh - 2.4rem);
+    --md-default-fg-color: #fff;
+    --md-default-fg-color--light: #ccc;
+    --md-typeset-a-color: #fff;
+    --md-accent-fg-color: #fff;
+  }
+  .md-sidebar--primary .md-nav__link { color: #ccc; }
+  .md-sidebar--primary .md-nav__link:hover,
+  .md-sidebar--primary .md-nav__link--active,
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link { color: #fff; }
+  .md-sidebar--primary .md-nav__link--active { font-weight: 700; }
+}
+/* "How to" (a section title of the left menu): as big as Home */
+.md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+/* A bullet before every page of a section */
+.md-nav--primary .md-nav__item--section .md-nav__item .md-nav__link::before {
+  content: "•";
+  margin-right: 0.5em;
+}
+/* Left menu against the left edge of the window and the header; the text keeps a readable width */
+@media screen and (min-width: 76.25em) {
+  .md-grid { max-width: none; margin: 0; }
+  .md-main__inner { margin-top: 0; }
+  .md-sidebar--primary { top: 2.4rem; padding-top: 1.2rem; }
+  .md-content { max-width: 46rem; }
+}
+/* Keep the left menu in place on narrower windows too (Material makes it a slide-out menu below 76.25em) */
+@media screen and (max-width: 76.234375em) {
+  .md-grid { max-width: none; margin: 0; }
+  .md-main__inner { margin-top: 0; }
+  .md-header__button[for="__drawer"] { display: none; }
+  .md-header__button.md-logo { display: inline-block; }
+  .md-overlay { display: none; }
+  .md-sidebar--primary {
+    position: sticky;
+    top: 2.4rem;
+    left: auto;
+    transform: none;
+    flex-shrink: 0;
+    width: 12.1rem;
+    height: calc(100vh - 2.4rem);
+    padding-top: 1.2rem;
+    background-color: #000;
+    box-shadow: none;
+    --md-default-fg-color: #fff;
+    --md-default-fg-color--light: #ccc;
+    --md-typeset-a-color: #fff;
+    --md-accent-fg-color: #fff;
+    --md-default-bg-color: #000;
+  }
+  .md-sidebar--primary .md-sidebar__scrollwrap { overflow-y: auto; }
+  .md-nav--primary, .md-nav--primary .md-nav { position: static; height: auto; background-color: transparent; }
+  .md-nav--primary .md-nav__title { display: none; }
+  .md-nav--primary .md-nav__item { border-top: none; padding: 0 0.6rem; }
+  .md-nav--primary .md-nav__item .md-nav__item { padding: 0; }
+  .md-nav--primary .md-nav__link { padding: 0; margin-top: 0.625em; color: #ccc; }
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link { color: #fff; margin-top: 1.25em; }
+  .md-sidebar--primary .md-nav__link:hover,
+  .md-sidebar--primary .md-nav__link--active { color: #fff; font-weight: 700; }
+  .md-nav--primary .md-nav__link .md-nav__icon { display: none; }
+  .md-nav--primary .md-nav__item--section > .md-nav,
+  .md-nav__toggle ~ .md-nav { display: block; transform: none; opacity: 1; visibility: visible; }
+  .md-nav--primary .md-nav__item--section > .md-nav > .md-nav__title { display: none; }
+}
+@media screen and (max-width: 76.234375em) {
+  .md-nav--primary .md-nav__item .md-nav__item .md-nav__link { font-size: 0.7rem; }
+  .md-nav--primary .md-nav__source { display: none; }
+  .md-header__source { display: block; }
+}
+/* Left menu 50 % wider than Material's (12.1rem), and the header the same black */
+.md-sidebar--primary { width: 18.15rem; }
+[data-md-color-primary="black"] { --md-primary-fg-color: #000; --md-primary-fg-color--dark: #000; }
+.md-header, .md-tabs { background-color: #000 !important; }
+/* Bigger text in the left menu */
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item:first-child > .md-nav__link,
+.md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link { font-size: 1rem; }
+.md-nav--primary .md-nav__item .md-nav__item .md-nav__link { font-size: 0.8rem; }
+
+/* Home page: the picture under each "How to" item, all the same height */
+.md-typeset img.howto {
+  height: 10rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0.3rem 0 0.6rem;
+}
+/* Home page: each "How to" item (title + picture) in a light box, the title big and bold */
+.md-typeset ul > li:has(img.howto) {
+  list-style: none;
+  margin: 0 0 1rem -1.25em;
+  padding: 0.6rem 0.9rem 0.2rem;
+  border: 1px solid #ddd;
+  border-radius: 0.3rem;
+}
+.md-typeset li:has(img.howto) > p:first-child { margin: 0 0 0.3rem; }
+.md-typeset li:has(img.howto) > p:first-child > a {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.md-typeset li:has(img.howto) > p:first-child > a:hover { text-decoration: underline; }
+.md-typeset li:has(img.howto) > p { margin-left: 0; }
+/* Home page: the page title and "How to..." in bold */
+.md-typeset h1.bold, .md-typeset h2.bold { font-weight: 700; color: #000; }

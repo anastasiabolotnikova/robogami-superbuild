@@ -4,9 +4,15 @@
 # robot_modules/ and the controllers to controllers/ in SOURCE_DESTINATION. Everything installs into
 # CMAKE_INSTALL_PREFIX with mc_rtc.
 
-# Python packages of the analysis scripts (mc_robogami's workspace scripts, workspace_robogami_controller's scripts),
-# installed with apt when missing. Regenerating person_description needs more (see its README); not installed here.
-set(ROBOGAMI_PYTHON_APT python3-numpy python3-scipy python3-matplotlib python3-yaml)
+# Python packages of the analysis scripts (mc_robogami's workspace scripts, workspace_robogami_controller's scripts)
+# and of robogami_description's URDF generator (python3-stl), installed with apt when missing. Regenerating
+# person_description needs more (see its README); not installed here.
+set(ROBOGAMI_PYTHON_APT python3-numpy python3-scipy python3-matplotlib python3-yaml python3-stl)
+
+# robogami_description's show_urdf.py launch file (RViz sliders); ROS_DISTRO as the superbuild installs ROS with it
+if(WITH_ROS_SUPPORT AND ROS_DISTRO)
+  list(APPEND ROBOGAMI_PYTHON_APT ros-${ROS_DISTRO}-joint-state-publisher-gui)
+endif()
 
 if(WITH_ROS_SUPPORT)
   set(ROBOGAMI_DESCRIPTION_ARGS WORKSPACE data_ws)
@@ -36,6 +42,14 @@ AddProject(mc_robogami
   APT_DEPENDENCIES ${ROBOGAMI_PYTHON_APT}
 )
 
+# Robot module for person_description's people (person_male, person_female_torso, ...)
+AddProject(mc_person
+  GITHUB anastasiabolotnikova/mc_person
+  GIT_TAG origin/main
+  SUBFOLDER robot_modules
+  DEPENDS mc_rtc person_description
+)
+
 # Controllers
 AddProject(robogami_controller
   GITHUB anastasiabolotnikova/robogami_controller
@@ -55,28 +69,27 @@ AddProject(pbvs_robogami_controller
   GITHUB anastasiabolotnikova/pbvs_robogami_controller
   GIT_TAG origin/main
   SUBFOLDER controllers
-  DEPENDS mc_robogami person_description
+  DEPENDS mc_robogami mc_person
 )
 
 AddProject(trajectory_robogami_controller
   GITHUB anastasiabolotnikova/trajectory_robogami_controller
   GIT_TAG origin/main
   SUBFOLDER controllers
-  DEPENDS mc_robogami person_description
+  DEPENDS mc_robogami mc_person
 )
 
 AddProject(workspace_robogami_controller
   GITHUB anastasiabolotnikova/workspace_robogami_controller
   GIT_TAG origin/main
   SUBFOLDER controllers
-  DEPENDS mc_robogami person_description
+  DEPENDS mc_robogami mc_person
   APT_DEPENDENCIES ${ROBOGAMI_PYTHON_APT}
 )
 
-# Installs after workspace_robogami_controller: its GUI shows that controller's installed workspace_shapes.json
 AddProject(handover_robogami_controller
   GITHUB anastasiabolotnikova/handover_robogami_controller
   GIT_TAG origin/main
   SUBFOLDER controllers
-  DEPENDS mc_robogami person_description workspace_robogami_controller
+  DEPENDS mc_robogami mc_person
 )
