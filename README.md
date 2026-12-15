@@ -1,6 +1,8 @@
 robogami-superbuild
 ===================
 
+[![Documentation](https://img.shields.io/badge/Documentation-1f6feb?style=for-the-badge)](https://anastasiabolotnikova.github.io/robogami-superbuild/)
+
 An [mc-rtc-superbuild](https://github.com/mc-rtc/mc-rtc-superbuild) extension that installs and updates
 the Robogami projects together with [mc_rtc](https://jrl-umi3218.github.io/mc_rtc/)
 
