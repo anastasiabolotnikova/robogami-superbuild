@@ -66,24 +66,14 @@
   .md-sidebar--primary { top: 2.4rem; padding-top: 1.2rem; }
   .md-content { max-width: 46rem; }
 }
-/* Keep the left menu in place on narrower windows too (Material makes it a slide-out menu below 76.25em) */
+/* Narrower windows (Material makes the left menu a slide-out menu below 76.25em): the menu white on black, every
+   section open, as on wide windows */
 @media screen and (max-width: 76.234375em) {
   .md-grid { max-width: none; margin: 0; }
   .md-main__inner { margin-top: 0; }
-  .md-header__button[for="__drawer"] { display: none; }
-  .md-header__button.md-logo { display: inline-block; }
-  .md-overlay { display: none; }
   .md-sidebar--primary {
-    position: sticky;
-    top: 2.4rem;
-    left: auto;
-    transform: none;
-    flex-shrink: 0;
-    width: 12.1rem;
-    height: calc(100vh - 2.4rem);
     padding-top: 1.2rem;
     background-color: #000;
-    box-shadow: none;
     --md-default-fg-color: #fff;
     --md-default-fg-color--light: #ccc;
     --md-typeset-a-color: #fff;
@@ -92,7 +82,6 @@
   }
   .md-sidebar--primary .md-sidebar__scrollwrap { overflow-y: auto; }
   .md-nav--primary, .md-nav--primary .md-nav { position: static; height: auto; background-color: transparent; }
-  .md-nav--primary .md-nav__title { display: none; }
   .md-nav--primary .md-nav__item { border-top: none; padding: 0 0.6rem; }
   .md-nav--primary .md-nav__item .md-nav__item { padding: 0; }
   .md-nav--primary .md-nav__link { padding: 0; margin-top: 0.625em; color: #ccc; }
@@ -109,8 +98,35 @@
   .md-nav--primary .md-nav__source { display: none; }
   .md-header__source { display: block; }
 }
-/* Left menu 50 % wider than Material's (12.1rem), and the header the same black */
-.md-sidebar--primary { width: 18.15rem; }
+/* Tablets: the left menu stays in place beside the page (no slide-out) */
+@media screen and (min-width: 45em) and (max-width: 76.234375em) {
+  .md-header__button[for="__drawer"] { display: none; }
+  .md-header__button.md-logo { display: inline-block; }
+  .md-overlay { display: none; }
+  .md-nav--primary .md-nav__title { display: none; }
+  .md-sidebar--primary {
+    position: sticky;
+    top: 2.4rem;
+    left: auto;
+    transform: none;
+    flex-shrink: 0;
+    height: calc(100vh - 2.4rem);
+    box-shadow: none;
+  }
+}
+/* Phones: the page alone; the menu button (top left) slides the left menu in, headed by the site name */
+@media screen and (max-width: 44.984375em) {
+  .md-sidebar--primary { width: 16rem; height: 100%; padding-top: 0; }
+  [dir=ltr] .md-sidebar--primary { left: -16rem; }
+  [data-md-toggle=drawer]:checked ~ .md-container .md-sidebar--primary { transform: translateX(16rem); }
+  html [data-md-color-primary=black] .md-nav--primary > .md-nav__title[for="__drawer"] { background-color: #000; color: #fff; }
+  .md-nav--primary .md-nav--secondary > .md-nav__title { display: none; }
+  .md-nav--primary > .md-nav__list { padding-bottom: 1.2rem; }
+}
+/* Left menu 50 % wider than Material's (12.1rem) except on phones, and the header the same black */
+@media screen and (min-width: 45em) {
+  .md-sidebar--primary { width: 18.15rem; }
+}
 [data-md-color-primary="black"] { --md-primary-fg-color: #000; --md-primary-fg-color--dark: #000; }
 .md-header, .md-tabs { background-color: #000 !important; }
 /* Bigger text in the left menu */
