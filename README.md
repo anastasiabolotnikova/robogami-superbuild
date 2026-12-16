@@ -94,7 +94,7 @@ cmake --build --preset relwithdebinfo                        # build and install
 | Project | What | Cloned to (in the superbuild's source folder) |
 | --- | --- | --- |
 | [robogami_description](https://github.com/anastasiabolotnikova/robogami_description) | Robogami module URDFs | `catkin_data_ws/src/` |
-| [person_description](https://github.com/anastasiabolotnikova/person_description) | human models (`male`, `male_torso_arms`, `male_torso`) | `catkin_data_ws/src/` |
+| [person_description](https://github.com/anastasiabolotnikova/person_description) | human models (`male`, `female`, 5th/50th/95th percentile `female_p5` ... `male_p95`; each also `_torso`, `_torso_arms`) | `catkin_data_ws/src/` |
 | [mc_robogami](https://github.com/anastasiabolotnikova/mc_robogami) | robot module, arm workspaces and shapes fitted to them, `find_package(mc_robogami)` | `robot_modules/` |
 | [mc_person](https://github.com/anastasiabolotnikova/mc_person) | robot module for person_description (`person_male`, `person_female_torso`, ...) | `robot_modules/` |
 | [robogami_controller](https://github.com/anastasiabolotnikova/robogami_controller) | one module | `controllers/` |
