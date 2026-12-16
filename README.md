@@ -51,15 +51,42 @@ echo 'source ~/mc_rtc/workspace/build/superbuild/setup_mc_rtc.sh' >> ~/.bashrc
 
 **Step 7**: In case of installation errors, please report an Issue. Otherwise, enjoy the installed projects!
 
-## How to update the installed mc_rtc and Robogami projects
+## How to update the installed Robogami projects
 
-From `../workspace/build/superbuild`:
+**Step 1**: Pull this extension and re-configure:
 
 ```bash
-cmake --build . --target update                          # pull every project (mc_rtc included)
-cmake --build . --target update-handover_robogami_controller   # one project (and what it depends on)
-cmake --build . --target self-update                     # mc-rtc-superbuild and this extension
-cmake --build .                                          # rebuild what changed
+cd ~/mc_rtc/mc-rtc-superbuild
+source ~/.mc-rtc-venv/bin/activate
+git -C extensions/robogami-superbuild pull
+cmake --preset relwithdebinfo
+```
+
+**Step 2**: Pull the Robogami projects (a project with local changes is skipped with a `[SKIP]` message):
+
+```bash
+cmake --build --preset relwithdebinfo --target update-robogami
+```
+
+**Step 3**: Build and install what changed:
+
+```bash
+cmake --build --preset relwithdebinfo
+```
+
+### Optional: how to update only some specific projects
+
+```bash
+cmake --build --preset relwithdebinfo --target update-mc_person update-handover_robogami_controller   # pull
+cmake --build --preset relwithdebinfo --target mc_person handover_robogami_controller                 # build and install
+```
+
+### Optional: how to update mc_rtc and all of its related projects too
+
+```bash
+cmake --build --preset relwithdebinfo --target self-update   # pull mc-rtc-superbuild and this extension
+cmake --build --preset relwithdebinfo --target update        # pull every project, mc_rtc included
+cmake --build --preset relwithdebinfo                        # build and install what changed
 ```
 
 ## List of installed projects for working with Robogami

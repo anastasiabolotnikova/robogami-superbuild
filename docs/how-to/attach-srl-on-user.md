@@ -1,7 +1,7 @@
 # How to attach a Robogami SRL on a user
 
-Suppose you want to see a Robogami arm worn by a person: mounted on their chest, with its end-effector moving in front
-of them. In this tutorial we'll go over how to create a new controller, `UserSRLController`, from the multi-module
+An SRL is meant to be worn, so let's now put the arm on a person: mounted on their chest, with its end-effector
+moving in front of them. Here we'll create a new controller, `UserSRLController`, from the multi-module
 controller of [How to assemble an SRL](assemble-srl.md), put its arm on a person's torso, and control the arm's
 end-effector.
 

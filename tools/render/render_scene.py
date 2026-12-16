@@ -114,17 +114,18 @@ def sphere_tris(r, n=16):
     return np.array(tris)
 
 
-def robot_tris(module, q, X_base, color, rgba=None):
+def robot_tris(module, q, X_base, color, rgba=None, links=None):
+    """Triangles of the robot's visuals; links: only these links (all if None)"""
     rm = mc_rbdyn.get_robot_module(*module)
     urdf = rm.urdf_path.decode() if isinstance(rm.urdf_path, bytes) else rm.urdf_path
     share = os.path.dirname(os.path.dirname(os.path.dirname(urdf)))
     root = ET.parse(urdf).getroot()
-    links = {l.get("name"): l for l in root.iter("link")}
+    links_ = {l.get("name"): l for l in root.iter("link")}
     materials = {m.get("name"): [float(v) for v in m.find("color").get("rgba").split()]
                  for m in root.iter("material") if m.find("color") is not None}
     joints = list(root.iter("joint"))
     child_of = {j.find("child").get("link") for j in joints}
-    base = [n for n in links if n not in child_of][0]
+    base = [n for n in links_ if n not in child_of][0]
     T = {base: X_base}
     pending = list(joints)
     while pending:
@@ -151,8 +152,8 @@ def robot_tris(module, q, X_base, color, rgba=None):
     global LAST_T
     LAST_T = T
     out = []
-    for name, link in links.items():
-        if name not in T:
+    for name, link in links_.items():
+        if name not in T or (links is not None and name not in links):
             continue
         for vis in link.findall("visual"):
             g = vis.find("geometry")
@@ -192,6 +193,21 @@ def robot_tris(module, q, X_base, color, rgba=None):
             w = tris @ Xv[:3, :3].T + Xv[:3, 3]
             out.append((w, col))
     return out, rm
+
+
+def subtree(module, root_link):
+    """Names of root_link and all links below it in the module's URDF"""
+    rm = mc_rbdyn.get_robot_module(*module)
+    urdf = rm.urdf_path.decode() if isinstance(rm.urdf_path, bytes) else rm.urdf_path
+    kids = {}
+    for j in ET.parse(urdf).getroot().iter("joint"):
+        kids.setdefault(j.find("parent").get("link"), []).append(j.find("child").get("link"))
+    out, todo = set(), [root_link]
+    while todo:
+        n = todo.pop()
+        out.add(n)
+        todo += kids.get(n, [])
+    return out
 
 
 def sample_index(log, state=None, time=None):

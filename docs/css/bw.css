@@ -145,3 +145,14 @@
 .md-typeset li:has(img.howto) > p { margin-left: 0; }
 /* Home page: the page title and "How to..." in bold */
 .md-typeset h1.bold, .md-typeset h2.bold { font-weight: 700; color: #000; }
+
+/* Keep the site name in the header when scrolling (Material otherwise swaps it for the page title) */
+.md-header__title--active .md-header__topic:first-child {
+  opacity: 1;
+  transform: none;
+  z-index: 0;
+  pointer-events: auto;
+}
+.md-header__topic + .md-header__topic {
+  display: none;
+}

@@ -1,8 +1,8 @@
 # How to assemble an SRL of several modules and control its end-effector
 
-Suppose you want to build a supernumerary robotic limb (SRL) by stacking Robogami modules, and move its tip around.
-In this tutorial we'll go over how `MMRobogamiController` assembles a big, a medium and a small module into one arm,
-and how to drive the arm's end-effector, on its own and from the GUI.
+Next we will tackle how to build a supernumerary robotic limb (SRL) by stacking Robogami modules, and how to move its
+tip around. You'll see how `MMRobogamiController` assembles a big, a medium and a small module into one arm, and how
+to drive the arm's end-effector, on its own and from the GUI.
 
 **Step 1**: First, let's look at how the arm is put together. Open the controller's configuration:
 

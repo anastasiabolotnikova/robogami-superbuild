@@ -26,7 +26,7 @@ nav:
   - How to:
       - Change module properties: how-to/change-module-properties.md
       - Control a single module: how-to/control-single-module.md
-      - Assemble an SRL: how-to/assemble-srl.md
-      - Attach an SRL on a user: how-to/attach-srl-on-user.md
+      - Control multiple connected modules: how-to/assemble-srl.md
+      - Multi-module SRL on a user: how-to/attach-srl-on-user.md
       - Compute a workspace: how-to/compute-workspace.md
       - Run scenario controllers: how-to/run-scenario-controllers.md

@@ -93,3 +93,9 @@ AddProject(handover_robogami_controller
   SUBFOLDER controllers
   DEPENDS mc_robogami mc_person
 )
+
+# cmake --build --preset relwithdebinfo --target update-robogami: pull all the projects above (not mc_rtc)
+add_custom_target(update-robogami)
+add_dependencies(update-robogami update-robogami_description update-person_description update-mc_robogami
+  update-mc_person update-robogami_controller update-mm_robogami_controller update-pbvs_robogami_controller
+  update-trajectory_robogami_controller update-workspace_robogami_controller update-handover_robogami_controller)

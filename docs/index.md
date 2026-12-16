@@ -5,13 +5,16 @@ hide:
 
 # Robogami model, design and control { .bold }
 
-In this documentation you will learn how to model, design and control Robogami modules in
+![Robogami modules assembled into an SRL, worn on the chest, back and leg](img/robogami_story_v_female.gif)
+
+In this documentation, you will learn how to model, design and control Robogami modules in
 [mc_rtc](https://jrl-umi3218.github.io/mc_rtc/).
 
-Each tutorial will walk you through one task related to Robogami step by step.
+Each tutorial will walk you through one task related to Robogami model, design, or control, step by step.
 
-If not already done, you can setup mc_rtc environment with Robogami support on your machine by following the installation steps of
+mc_rtc environment with Robogami support can be set up by following the installation steps of
 [robogami-superbuild](https://github.com/anastasiabolotnikova/robogami-superbuild#how-to-install).
+
 
 ## How to... { .bold }
 
@@ -70,8 +73,8 @@ Change it when you want a module of another shape: see [How to change module pro
 - Loads the installed URDF at start, so a regenerated description needs no rebuild here.
 - Adds what the URDF can't say: the default stance computed from the URDF, joint limits for the closed leg chains,
   distance limits that keep the leg halves and the top plate from folding onto each other, and self-collisions.
-- Ships helpers for controllers: named postures (`compact`, `middle`, `stretched`), the precomputed workspaces of
-  arms of several modules and simple shapes fitted to them (`workspace/`).
+- Ships helpers for controllers: named postures (`compact`, `mid-compact`, `middle`, `mid-stretched`, `stretched`),
+  the precomputed workspaces of arms of several modules and simple shapes fitted to them (`workspace/`).
 
 Change it when the limits or the stance should change, or to add an arm's workspace: see
 [How to compute and visualize a workspace](how-to/compute-workspace.md).

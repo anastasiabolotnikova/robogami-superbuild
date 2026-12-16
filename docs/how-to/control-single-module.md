@@ -1,8 +1,8 @@
 # How to control a single Robogami module
 
-Suppose you want to see how one Robogami module moves when you turn its three motors, `l1`, `l2` and `l3`. In this
-tutorial we'll go over how to run `RobogamiController`, a controller for a single big module, step through its
-states, move the motors one by one from the GUI, and change the postures it goes to.
+Now we'll look into how one Robogami module moves when you turn its three motors, `l1`, `l2` and `l3`. We'll run
+`RobogamiController`, a controller for a single big module, step through its states, move the motors one by one from
+the GUI, and change the postures it goes to.
 
 A module has three legs. Each leg is driven by one motor at its base (`l1`, `l2`, `l3`, from 0 to 1.4 rad); all the
 other joints of the legs and of the top plate are passive: they follow, because each leg's chain is closed. The

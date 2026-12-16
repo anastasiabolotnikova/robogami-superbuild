@@ -1,8 +1,8 @@
 # How to compute and visualize a Robogami workspace
 
-Suppose you want to know where the tip of a Robogami arm can go before you build it: say, an arm of just a big and a
-small module. In this tutorial we'll go over how to compute the arm's workspace, look at it as a picture and in 3D,
-and check it in mc_rtc by driving the arm to points just inside and just outside of it.
+Before building an arm, it helps to know where its tip can go: say, for an arm of just a big and a small module.
+This tutorial shows how to compute the arm's workspace, look at it as a picture and in 3D, and check it in mc_rtc by
+driving the arm to points just inside and just outside of it.
 
 The workspace of an arm is the set of positions its end-effector (the last module's `topCenter`) can reach, in the
 frame of its first module's base. A position counts when some configuration reaches it with every leg chain closed,

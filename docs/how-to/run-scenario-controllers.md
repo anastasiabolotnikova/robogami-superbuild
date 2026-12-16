@@ -1,7 +1,7 @@
 # How to run sample user SRL scenario controllers
 
-Suppose you want to see what a Robogami arm can do for the person wearing it. In this tutorial we'll go over how to
-run three sample scenarios, each a controller of its own:
+Finally, let's see what a Robogami arm can do for the person wearing it. We'll run three sample scenarios, each a
+controller of its own:
 
 | Controller | Scenario |
 |---|---|
@@ -83,7 +83,8 @@ Restart `mc_rtc_ticker` to use it, and delete the file to go back to the default
 ## Handing a ball over
 
 A standing person wears the arm, three modules, on the outer side of their left shin. The arm picks a small ball up
-from the ground and brings it close to the person's left hand. Then the person leans over and touches the ball.
+from the ground and brings it close to the person's left hand. Then the person leans over, takes the ball and
+straightens up.
 
 ![Handover: the arm lifts the ball, the person touches it](../img/scenario_handover.png)
 
@@ -95,7 +96,7 @@ MainRobot: person_male_fixed
 Enabled: HandoverRobogamiController
 ```
 
-**Step 2**: Start the controller and RViz. The scenario runs on its own, one state after another, in about 20 s:
+**Step 2**: Start the controller and RViz. The scenario runs on its own, one state after another, in about 21 s:
 
 | State | What happens |
 |---|---|
@@ -104,6 +105,8 @@ Enabled: HandoverRobogamiController
 | `Lift` | it lifts the ball 15 cm |
 | `Handover` | it brings the ball as close to the left palm as it can |
 | `TouchBall` | the person leans left and forward and touches the ball with the left hand |
+| `TakeBall` | the person takes the ball: it now moves with the left hand, the arm lets go |
+| `StandUp` | the person straightens the waist and the head, holding the ball |
 
-The person's head follows the ball throughout. In the `Handover` category of the mc_rtc panel you can show the arm's
+The person's head follows the ball until `StandUp`. In the `Handover` category of the mc_rtc panel you can show the arm's
 workspace and each state's target.
